@@ -1,0 +1,9 @@
+# 阿里云 2核 2GiB 轻量服务器 MySQL 8 内存调优配置
+# 放到 /etc/mysql/mysql.conf.d/99-taoshan-2g.cnf 后执行 systemctl restart mysql
+[mysqld]
+innodb_buffer_pool_size = 128M
+performance_schema = OFF
+max_connections = 50
+table_open_cache = 200
+tmp_table_size = 16M
+max_heap_table_size = 16M

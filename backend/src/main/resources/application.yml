@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: taoshan-wenjing-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:taoshan_wenjing}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:root}
+    password: ${DB_PASS:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 15000
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 应用自定义配置
+app:
+  storage:
+    # 本地磁盘存储路径（生产环境建议设为独立数据目录 /data/taoshan/uploads，避免发版覆盖）
+    local-dir: ${UPLOAD_DIR:./uploads}
+    # 对外访问前缀（配合 WebMvcConfig 或 Nginx /uploads/ 映射）
+    url-prefix: /uploads
+    # 图片自动压缩参数（手机直拍大图自动瘦身）
+    max-image-dimension: 1600
+    image-quality: 0.84
+  auth:
+    # 生产环境务必通过环境变量 ADMIN_TOKEN_SECRET 替换
+    token-secret: ${ADMIN_TOKEN_SECRET:taoshan-wenjing-demo-secret-change-in-prod}
+    token-expire-hours: 168
+    # 首次启动时若 t_admin_user 为空，自动初始化默认管理员（上线后务必修改密码）
+    init-admin-username: ${INIT_ADMIN_USER:admin}
+    init-admin-password: ${INIT_ADMIN_PASS:taoshan2026}

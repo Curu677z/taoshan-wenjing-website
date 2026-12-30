@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+._*
+
+# IDEs & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# Maven / Java build outputs
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+*.jar
+*.war
+*.ear
+*.class
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+replay_pid*
+
+# Runtime uploads & logs
+backend/uploads/
+uploads/
+*.log
+logs/
+
+# Local secrets & environment overrides
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+application-prod.yml
+application-prod.properties
